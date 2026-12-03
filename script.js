@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Typing Animation
     const typingText = document.getElementById('typing-text');
-    const roles = ['Data Analyst', 'Machine Learning Engineer', 'Problem Solver', 'Web Developer'];
+    const roles = ['AI & Data Science Student', 'AI & Full-Stack Developer', 'RAG & LLM Developer', 'Machine Learning Enthusiast'];
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
@@ -49,10 +49,12 @@ document.addEventListener('DOMContentLoaded', () => {
             navbar.classList.remove('sticky');
         }
 
-        if (window.scrollY > 500) {
-            backToTop.classList.add('show');
-        } else {
-            backToTop.classList.remove('show');
+        if (backToTop) {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
         }
     });
 
@@ -73,30 +75,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Project Details Data
     const projectData = {
+        'disaster-response': {
+            title: 'AI-Based Disaster Response Management System',
+            role: 'AI & Full-Stack Developer',
+            description: 'Developing an AI-driven disaster response system for resource allocation and relief coordination. Combines an XGBoost predictive pipeline with a FastAPI backend, PostgreSQL persistence, and a React dashboard.',
+            tech: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'XGBoost']
+        },
+        'rag-placement': {
+            title: 'AI Placement Preparation Assistant using RAG',
+            role: 'AI Developer',
+            description: 'Developed a context-aware placement preparation assistant using semantic search, vector retrieval, and LLMs. Built with FastAPI, LangChain, Ollama, ChromaDB, and Sentence Transformers for accurate document-grounded guidance.',
+            tech: ['Python', 'FastAPI', 'LangChain', 'Ollama', 'ChromaDB', 'Sentence Transformers']
+        },
+        'library-management': {
+            title: 'Library Management System – Official College Project',
+            role: 'Full-Stack Developer',
+            description: 'Developing an official college library management system for efficient library operations, book circulation, and faculty/student resource access.',
+            tech: ['React', 'Node.js', 'MySQL']
+        },
+        'personal-finance': {
+            title: 'Personal Finance Analyzer',
+            role: 'Full-Stack Developer',
+            description: 'Developed a personal finance application featuring expense tracking, spending prediction, MySQL storage, and a rule-based AI assistant to help users monitor and plan budgets.',
+            tech: ['Node.js', 'HTML', 'CSS', 'JavaScript', 'MySQL']
+        },
         'leave-tracking': {
             title: 'Smart Leave Tracking System',
-            description: 'A comprehensive system designed to automate the undergraduate leave application process. It features a tripartite interface for students, faculty, and administration. Key capabilities include real-time status tracking, automated notification emails, and analytical dashboards for attendance monitoring.',
-            tech: ['Python', 'PHP', 'MySQL', 'JavaScript']
+            role: 'Full-Stack Developer',
+            description: 'A system designed to automate undergraduate and organizational leave applications, featuring real-time status tracking, approvals, and attendance monitoring.',
+            tech: ['Python', 'PHP', 'MySQL']
         },
         'asset-management': {
             title: 'Asset Management System',
-            description: 'An efficient organizational tool for tracking physical and digital assets. This system allows for easy assignment, maintenance scheduling, and lifecycle tracking of company equipment, reducing loss and optimizing asset utilization.',
-            tech: ['PHP', 'SQL', 'Bootstrap', 'Web Development']
-        },
-        'weather-ai': {
-            title: 'Quantum-AI Weather Prediction Model',
-            description: '[Proposed Solution] A conceptual research project exploring the intersection of Quantum Computing principles and Deep Learning for meteorological forecasting. The model aims to handle large-scale probabilistic data for predicting extreme weather events with higher confidence intervals.',
-            tech: ['Python', 'TensorFlow', 'Data Science', 'Quantum Computing']
-        },
-        'feedback-system': {
-            title: 'Faculty Feedback & Performance Appraisal',
-            description: 'A streamlined academic tool developed to collect and analyze student feedback. The frontend focuses on user experience to ensure high participation rates, while the backend generates performance reports for institutional growth.',
-            tech: ['HTML/CSS', 'JavaScript', 'Firebase', 'Data Visualization']
-        },
-        'whatsguard': {
-            title: 'WhatsGuard',
-            description: '[Proposed Solution] A cybersecurity solution proposal focusing on protecting users from digital payment scams via instant messaging. The system uses AI to analyze suspicious links and communication patterns in real-time to prevent financial fraud.',
-            tech: ['AI', 'Cybersecurity', 'NLP', 'Problem Solving']
+            role: 'Backend Developer',
+            description: 'An organizational tool for tracking, assigning, and managing physical and digital assets efficiently across departments.',
+            tech: ['PHP', 'SQL']
         }
     };
 
@@ -110,9 +123,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = e.target.closest('.project-card');
             const projectId = card.getAttribute('data-project');
             const data = projectData[projectId];
+            if (!data) return;
 
             modalBody.innerHTML = `
                 <h2>${data.title}</h2>
+                <p class="project-status-tag">${data.role}</p>
                 <p>${data.description}</p>
                 <div class="tech-tags">
                     ${data.tech.map(t => `<span>${t}</span>`).join('')}
@@ -136,12 +151,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Back to top click
-    backToTop.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
+    if (backToTop) {
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
         });
-    });
+    }
 
     // Mobile Menu Toggle
     const menuToggle = document.querySelector('.menu-toggle');
@@ -174,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.querySelectorAll('.nav-links a').forEach(a => {
             a.classList.remove('active');
-            if (a.getAttribute('href').includes(current)) {
+            if (current && a.getAttribute('href') === `#${current}`) {
                 a.classList.add('active');
             }
         });
